@@ -33,3 +33,5 @@ infra/terraform/   infra/databricks/
 ingestion/  replay_service/  pipelines/  ml/  api/  copilot/  dashboards/  tests/
 ```
 # CI workflow test
+
+README update: testing the Terraform CI workflow with a new pull request.
