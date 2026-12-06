@@ -1,0 +1,11 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Principal": { "AWS": ["__UC_MASTER_ROLE_ARN__", "__SELF_ROLE_ARN__"] },
+      "Action": "sts:AssumeRole",
+      "Condition": { "StringEquals": { "sts:ExternalId": "__UC_EXTERNAL_ID__" } }
+    }
+  ]
+}

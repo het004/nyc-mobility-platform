@@ -1,0 +1,29 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "LakeReadWrite",
+      "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:PutObject", "s3:DeleteObject", "s3:GetObjectVersion"],
+      "Resource": "arn:aws:s3:::__LAKE_BUCKET__/*"
+    },
+    {
+      "Sid": "LandingRead",
+      "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:GetObjectVersion"],
+      "Resource": "arn:aws:s3:::__LANDING_BUCKET__/*"
+    },
+    {
+      "Sid": "ListBuckets",
+      "Effect": "Allow",
+      "Action": ["s3:ListBucket", "s3:GetBucketLocation"],
+      "Resource": ["arn:aws:s3:::__LAKE_BUCKET__", "arn:aws:s3:::__LANDING_BUCKET__"]
+    },
+    {
+      "Sid": "SelfAssume",
+      "Effect": "Allow",
+      "Action": "sts:AssumeRole",
+      "Resource": "__SELF_ROLE_ARN__"
+    }
+  ]
+}

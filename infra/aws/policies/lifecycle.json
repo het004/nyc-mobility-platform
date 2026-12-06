@@ -1,0 +1,11 @@
+{
+  "Rules": [
+    {
+      "ID": "expire-noncurrent-and-abort-multipart",
+      "Status": "Enabled",
+      "Filter": { "Prefix": "" },
+      "NoncurrentVersionExpiration": { "NoncurrentDays": 30 },
+      "AbortIncompleteMultipartUpload": { "DaysAfterInitiation": 7 }
+    }
+  ]
+}
