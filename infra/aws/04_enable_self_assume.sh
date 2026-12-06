@@ -6,6 +6,7 @@ set -euo pipefail
 : "${UC_EXTERNAL_ID:?Set UC_EXTERNAL_ID}"
 PROJECT="${PROJECT:-nyc-mobility}"
 ENV="${ENV:-dev}"
+export AWS_DEFAULT_REGION="${REGION:-ap-southeast-2}"
 ACCOUNT_ID="$(aws sts get-caller-identity --query Account --output text)"
 ROLE="${PROJECT}-${ENV}-uc-storage-access"
 SELF_ARN="arn:aws:iam::${ACCOUNT_ID}:role/${ROLE}"
