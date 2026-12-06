@@ -1,7 +1,12 @@
 # Week 1 setup runbook (manual, AWS CLI)
 
 Run all scripts from the repo root in bash (macOS/Linux, Git Bash or WSL on Windows).
-Environment variables (defaults): `PROJECT=nyc-mobility`, `ENV=dev`, `REGION=us-east-1`.
+Environment variables (defaults): `PROJECT=nyc-mobility`, `ENV=dev`, `REGION=ap-southeast-2`.
+
+**Region:** this account's organization has a service control policy that only allows real workloads
+(S3, EC2, Lambda, Kinesis, ...) in `ap-southeast-2` (Sydney). `us-east-1` and `us-west-2` allow only
+global services (IAM, Budgets, STS, billing). Run `aws configure set region ap-southeast-2` once.
+Always create things (including CloudFormation stacks) in `ap-southeast-2`.
 Record anything you do by hand in the "Actual values" section at the bottom.
 
 ## 1. Local tools

@@ -3,7 +3,8 @@
 set -euo pipefail
 PROJECT="${PROJECT:-nyc-mobility}"
 ENV="${ENV:-dev}"
-REGION="${REGION:-us-east-1}"
+REGION="${REGION:-ap-southeast-2}"
+export AWS_DEFAULT_REGION="$REGION"  # the org SCP denies S3 calls sent to other regions
 ACCOUNT_ID="$(aws sts get-caller-identity --query Account --output text)"
 
 for kind in landing lake; do

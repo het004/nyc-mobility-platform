@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Monthly cost budget with email alerts. Usage: BUDGET_EMAIL=you@example.com bash infra/aws/02_create_budget.sh
+# AWS Budgets is a global service served from us-east-1; the org SCP allows it there.
 set -euo pipefail
 : "${BUDGET_EMAIL:?Set BUDGET_EMAIL}"
 LIMIT="${LIMIT:-25}"
